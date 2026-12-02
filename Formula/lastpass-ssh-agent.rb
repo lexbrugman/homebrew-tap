@@ -2,7 +2,7 @@
 class LastpassSshAgent < Formula
   desc "SSH agent backed by the LastPass CLI: keys never persist on disk"
   homepage "https://github.com/lexbrugman/lastpass-ssh-agent"
-  version "2026.1123.0"
+  version "2026.1202.0"
   license "MIT"
 
   depends_on "lastpass-cli"
@@ -17,23 +17,23 @@ class LastpassSshAgent < Formula
 
   on_macos do
     on_arm do
-      url "https://github.com/lexbrugman/lastpass-ssh-agent/releases/download/v2026.1123.0/lastpass-ssh-agent-aarch64-apple-darwin.tar.xz"
-      sha256 "8b70c526ec12d058b2d324ed8d754a39c5672c3b9e6ff75812799528f9168f5e"
+      url "https://github.com/lexbrugman/lastpass-ssh-agent/releases/download/v2026.1202.0/lastpass-ssh-agent-aarch64-apple-darwin.tar.xz"
+      sha256 "cd732e5d9e9988d29022725d0a2e878d70177c2459d4d4e9655944a997fe45cd"
     end
     on_intel do
-      url "https://github.com/lexbrugman/lastpass-ssh-agent/releases/download/v2026.1123.0/lastpass-ssh-agent-x86_64-apple-darwin.tar.xz"
-      sha256 "8a710f225317705257a3244f09bb59197786df9561a29ba4485227cd2b68bf0f"
+      url "https://github.com/lexbrugman/lastpass-ssh-agent/releases/download/v2026.1202.0/lastpass-ssh-agent-x86_64-apple-darwin.tar.xz"
+      sha256 "44b37d118f5cb172be8f87582fe6e1a6aceafddda2e0a834242572419a8298b6"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/lexbrugman/lastpass-ssh-agent/releases/download/v2026.1123.0/lastpass-ssh-agent-aarch64-unknown-linux-musl.tar.xz"
-      sha256 "dab469d7d0fb9f37d4eb0674efc8b1d8b79501e0c33771a809750ae4491757ab"
+      url "https://github.com/lexbrugman/lastpass-ssh-agent/releases/download/v2026.1202.0/lastpass-ssh-agent-aarch64-unknown-linux-musl.tar.xz"
+      sha256 "31c1d8d1e459a2b89856c277351e52915fc09f6511b94a9cd173e06114280679"
     end
     on_intel do
-      url "https://github.com/lexbrugman/lastpass-ssh-agent/releases/download/v2026.1123.0/lastpass-ssh-agent-x86_64-unknown-linux-musl.tar.xz"
-      sha256 "e72939f79bc046005503bde568583fe686cf985d0dd05c87eaa9230a5dbdaeb4"
+      url "https://github.com/lexbrugman/lastpass-ssh-agent/releases/download/v2026.1202.0/lastpass-ssh-agent-x86_64-unknown-linux-musl.tar.xz"
+      sha256 "902ea67b26e6052dbde88e5a3579ef3a3f0ded8d2c9baf978dd03eb68f7e4938"
     end
   end
 
@@ -49,11 +49,27 @@ class LastpassSshAgent < Formula
   # agent on macOS and a systemd user unit on Linux — same declaration, both
   # platforms. std_service_path_env puts Homebrew's bin on PATH so the agent
   # can find lpass, which a bare launchd/systemd environment would not.
+  # The log names the keys and when each one signs, and the service manager
+  # creates it readable by everyone: the agent's own umask never applies to a
+  # file opened before it runs. So it lives in a directory only its owner can
+  # enter, made here because `brew services` would otherwise create a missing
+  # one itself, open to all. A log beside the other formulae's, where the
+  # service wrote before it had a directory, keeps its history and loses its
+  # other readers — the file itself, not whatever a link there points at.
+  def post_install
+    log_dir = var/"log/lastpass-ssh-agent"
+    odie "#{log_dir} is a symlink; the service log needs a directory of its own" if log_dir.symlink?
+    log_dir.mkpath
+    log_dir.chmod 0700
+    shared = var/"log/lastpass-ssh-agent.log"
+    shared.chmod 0600 if shared.file? && !shared.symlink?
+  end
+
   service do
     run [opt_bin/"lastpass-ssh-agent", "start"]
     keep_alive true
-    log_path var/"log/lastpass-ssh-agent.log"
-    error_log_path var/"log/lastpass-ssh-agent.log"
+    log_path var/"log/lastpass-ssh-agent/agent.log"
+    error_log_path var/"log/lastpass-ssh-agent/agent.log"
     environment_variables PATH: std_service_path_env
   end
 
