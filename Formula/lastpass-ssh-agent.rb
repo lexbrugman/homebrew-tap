@@ -2,7 +2,7 @@
 class LastpassSshAgent < Formula
   desc "SSH agent backed by the LastPass CLI: keys never persist on disk"
   homepage "https://github.com/lexbrugman/lastpass-ssh-agent"
-  version "2026.1202.0"
+  version "2026.1208.0"
   license "MIT"
 
   depends_on "lastpass-cli"
@@ -17,23 +17,23 @@ class LastpassSshAgent < Formula
 
   on_macos do
     on_arm do
-      url "https://github.com/lexbrugman/lastpass-ssh-agent/releases/download/v2026.1202.0/lastpass-ssh-agent-aarch64-apple-darwin.tar.xz"
-      sha256 "cd732e5d9e9988d29022725d0a2e878d70177c2459d4d4e9655944a997fe45cd"
+      url "https://github.com/lexbrugman/lastpass-ssh-agent/releases/download/v2026.1208.0/lastpass-ssh-agent-aarch64-apple-darwin.tar.xz"
+      sha256 "7ef526e382e82eb6985c3a69da5cf13711004f76a47d8496032aa4378a801eb7"
     end
     on_intel do
-      url "https://github.com/lexbrugman/lastpass-ssh-agent/releases/download/v2026.1202.0/lastpass-ssh-agent-x86_64-apple-darwin.tar.xz"
-      sha256 "44b37d118f5cb172be8f87582fe6e1a6aceafddda2e0a834242572419a8298b6"
+      url "https://github.com/lexbrugman/lastpass-ssh-agent/releases/download/v2026.1208.0/lastpass-ssh-agent-x86_64-apple-darwin.tar.xz"
+      sha256 "50c0f9fafd03d1a7e2d620cad69883573b1bb1f4b1a8efad676f36b77e77a687"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/lexbrugman/lastpass-ssh-agent/releases/download/v2026.1202.0/lastpass-ssh-agent-aarch64-unknown-linux-musl.tar.xz"
-      sha256 "31c1d8d1e459a2b89856c277351e52915fc09f6511b94a9cd173e06114280679"
+      url "https://github.com/lexbrugman/lastpass-ssh-agent/releases/download/v2026.1208.0/lastpass-ssh-agent-aarch64-unknown-linux-musl.tar.xz"
+      sha256 "50abcf7b5cb6a5de82ca7c51a13f2382647c734349a5c286d53d30825b4da5e6"
     end
     on_intel do
-      url "https://github.com/lexbrugman/lastpass-ssh-agent/releases/download/v2026.1202.0/lastpass-ssh-agent-x86_64-unknown-linux-musl.tar.xz"
-      sha256 "902ea67b26e6052dbde88e5a3579ef3a3f0ded8d2c9baf978dd03eb68f7e4938"
+      url "https://github.com/lexbrugman/lastpass-ssh-agent/releases/download/v2026.1208.0/lastpass-ssh-agent-x86_64-unknown-linux-musl.tar.xz"
+      sha256 "a934021ad4d6958a3eab9689334821ca4a44d9a78fc74866892596fa977bc3ee"
     end
   end
 
